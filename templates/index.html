@@ -4,7 +4,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>inktober 26 — ceriola</title>
 <link rel="stylesheet" href="/static/style.css">
-<header><h1>inktober 26<img class="firma" src="/static/ceriola.png" alt="ceriola"></h1></header>
+<body class="showroom">
+<header><h1>inktober 26<img class="firma" src="/static/ceriola.png" alt="ceriola"></h1>
+<select aria-label="Vista della galleria" autocomplete="off">
+<option value="showroom">Latest year showroom</option>
+<option value="archive">2026</option>
+</select>
+</header>
 <main>
 {% for key,path in items %}
 <button class="art" data-key="{{ key }}"><img loading="lazy" src="/miniatura/{{ key }}" alt="{{ path.stem }}"><span>{{ path.stem }}</span></button>

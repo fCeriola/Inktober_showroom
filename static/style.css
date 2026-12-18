@@ -1,5 +1,5 @@
 *{box-sizing:border-box}
-body{background:#f3efe5;color:#201f1c;margin:0 5vw 6vw;font:16px Arial,sans-serif}
+body{background:#eee;color:#000;margin:0 5vw;font:16px Arial,sans-serif}
 dialog div{display:flex;align-items:center;justify-content:space-between;gap:12px}
 :root{--mono:"SFMono-Regular",Menlo,Consolas,"Liberation Mono",monospace}
 body{font-family:var(--mono);text-transform:lowercase}
@@ -27,3 +27,39 @@ dialog::backdrop{background:#161511bb;backdrop-filter:blur(6px)}
 #close{position:absolute;top:8px;right:8px;font-size:26px;padding:0;width:40px;height:40px}
 div>*{flex:1;padding-inline:6px}
 @media(max-width:640px){header::after{height:12px;bottom:6%}.firma{width:32vw}h1{font-size:6vw}main{gap:3vw}dialog{padding:16px}}
+
+body{--bar:clamp(74px,9vh,104px);transition:background-color .28s,color .28s}
+.showroom{background:#fff}
+.dark{background:#000;color:#fff}
+header{position:sticky;top:0;z-index:1;background:inherit;height:var(--bar);margin:0;display:grid;align-items:center}
+header::after{display:none}
+h1{font-size:clamp(22px,3vw,46px)}
+.firma{width:min(16vw,160px);margin:0;mix-blend-mode:normal}
+.dark .firma{filter:invert(1)}
+select{position:absolute;left:50%;transform:translateX(-50%);font:13px var(--mono);color:inherit;background:transparent;border:1px solid currentColor;border-radius:24px;padding:9px 12px;cursor:pointer}
+.dark select{color-scheme:dark}
+.archive main{padding:3vw 0}
+.showroom main{display:block}
+.showroom .art{
+  display:grid;place-items:center;align-content:center;grid-template-columns:minmax(0,1fr);max-width:none;height:calc(100svh - var(--bar));
+  position:relative;padding-bottom:3svh;--frame:#000
+}
+.showroom .art[data-border="white"]{--frame:#fff;color:#000}
+.showroom .art img{
+  width:auto;height:auto;max-width: min(100%,78vw);max-height:calc(97svh - var(--bar));
+  aspect-ratio:auto;transform:none;grid-area:1/1
+}
+.showroom .art span{
+  grid-area:1/1;align-self:end;position:relative;margin:0;
+  color:inherit;background:var(--frame);padding:.38em .9em;
+  font-size:clamp(12px,1.65svh,18px)
+}
+@media(max-width:720px){
+  body{--bar:100px}
+  header{align-items:start;padding-top:10px}
+  select{bottom:10px;font-size:12px;padding:6px 10px}
+  .firma{width:112px}
+  .showroom .art img{max-width:90vw}
+}
+@media(prefers-reduced-motion:reduce){body{transition:none}}
+.archive .firma{mix-blend-mode:multiply}
