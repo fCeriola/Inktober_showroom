@@ -7,7 +7,7 @@ header{position:relative;margin:clamp(20px,3vw,54px) 0 clamp(24px,3vw,56px)}
 header::after{content:"";position:absolute;inset:auto -1% 12%;height:20px;background:url(tratto.svg) center/100% 100% no-repeat;pointer-events:none}
 header small{display:none}
 h1{display:flex;align-items:center;justify-content:space-between;font:500 clamp(20px,4.5vw,80px)/1 var(--mono);letter-spacing:-.065em;margin:0}
-.firma{width:clamp(100px,24vw,410px);mix-blend-mode:multiply;transform:rotate(-3deg);margin-right:1%}
+.firma{width:clamp(100px,24vw,410px);transform:rotate(-3deg);margin-right:1%}
 .art span{display:block;color:#201f1c;font:400 clamp(12px,1.45vw,23px)/1.35 var(--mono);margin:.8em auto 1em;overflow-wrap:anywhere}
 main{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2vw}
 section{grid-column:1/-1;text-align:center;margin:22vh auto;color:#66635c;line-height:1.6}
@@ -34,7 +34,7 @@ body{--bar:clamp(74px,9vh,104px);transition:background-color .28s,color .28s}
 header{position:sticky;top:0;z-index:1;background:inherit;height:var(--bar);margin:0;display:grid;align-items:center}
 header::after{display:none}
 h1{font-size:clamp(22px,3vw,46px)}
-.firma{width:min(16vw,160px);margin:0;mix-blend-mode:normal}
+.firma{width:min(16vw,160px);margin:0;transition:filter .28s}
 .dark .firma{filter:invert(1)}
 select{position:absolute;left:50%;transform:translateX(-50%);font:13px var(--mono);color:inherit;background:transparent;border:1px solid currentColor;border-radius:24px;padding:9px 12px;cursor:pointer}
 .dark select{color-scheme:dark}
@@ -62,4 +62,4 @@ select{position:absolute;left:50%;transform:translateX(-50%);font:13px var(--mon
   .showroom .art img{max-width:90vw}
 }
 @media(prefers-reduced-motion:reduce){body{transition:none}}
-.archive .firma{mix-blend-mode:multiply}
+@media(prefers-reduced-motion:reduce){.firma{transition:none}}
