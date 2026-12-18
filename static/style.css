@@ -1,0 +1,29 @@
+*{box-sizing:border-box}
+body{background:#f3efe5;color:#201f1c;margin:0 5vw 6vw;font:16px Arial,sans-serif}
+dialog div{display:flex;align-items:center;justify-content:space-between;gap:12px}
+:root{--mono:"SFMono-Regular",Menlo,Consolas,"Liberation Mono",monospace}
+body{font-family:var(--mono);text-transform:lowercase}
+header{position:relative;margin:clamp(20px,3vw,54px) 0 clamp(24px,3vw,56px)}
+header::after{content:"";position:absolute;inset:auto -1% 12%;height:20px;background:url(tratto.svg) center/100% 100% no-repeat;pointer-events:none}
+header small{display:none}
+h1{display:flex;align-items:center;justify-content:space-between;font:500 clamp(20px,4.5vw,80px)/1 var(--mono);letter-spacing:-.065em;margin:0}
+.firma{width:clamp(100px,24vw,410px);mix-blend-mode:multiply;transform:rotate(-3deg);margin-right:1%}
+.art span{display:block;color:#201f1c;font:400 clamp(12px,1.45vw,23px)/1.35 var(--mono);margin:.8em auto 1em;overflow-wrap:anywhere}
+main{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2vw}
+section{grid-column:1/-1;text-align:center;margin:22vh auto;color:#66635c;line-height:1.6}
+h2{font:500 26px var(--mono);letter-spacing:-.03em;margin:16px 0;color:#201f1c;overflow-wrap:anywhere}
+button,a{text-transform:lowercase;font:inherit;cursor:pointer;border:1px solid #222;color:white;background:#222;padding:13px 20px;border-radius:30px;text-decoration:none}
+a{background:transparent;color:#222}
+button:hover,a:hover{opacity:.8}
+.art{background:none;border:none;border-radius:0;padding:0;width:100%;max-width:420px;justify-self:center}
+img{display:block;width:100%;object-fit:contain}
+.art img{aspect-ratio:4/5;transition:transform .25s}
+.art:hover{opacity:1}
+.art:hover img{transform:scale(1.025)}
+body:has(dialog[open]){overflow:hidden}
+dialog{background:#f3efe5;border:0;padding:24px;width:min(94vw,620px);max-height:95dvh;text-align:center}
+dialog::backdrop{background:#161511bb;backdrop-filter:blur(6px)}
+#focusImage{max-height:65dvh}
+#close{position:absolute;top:8px;right:8px;font-size:26px;padding:0;width:40px;height:40px}
+div>*{flex:1;padding-inline:6px}
+@media(max-width:640px){header::after{height:12px;bottom:6%}.firma{width:32vw}h1{font-size:6vw}main{gap:3vw}dialog{padding:16px}}

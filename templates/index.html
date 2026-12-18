@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="it">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>inktober 26 — ceriola</title>
+<link rel="stylesheet" href="/static/style.css">
+<header><h1>inktober 26<img class="firma" src="/static/ceriola.png" alt="ceriola"></h1></header>
+<main>
+{% for key,path in items %}
+<button class="art" data-key="{{ key }}"><img loading="lazy" src="/miniatura/{{ key }}" alt="{{ path.stem }}"><span>{{ path.stem }}</span></button>
+{% else %}
+<section><h2>La galleria è vuota</h2>Inserisci le immagini in <b>disegni</b> e ricarica la pagina.</section>
+{% endfor %}
+</main>
+<dialog aria-labelledby="title">
+<button id="close" aria-label="Chiudi">×</button>
+<img id="focusImage" alt="">
+<h2 id="title"></h2>
+<div id="actions"><a target="_blank" rel="noopener">Anteprima ↗</a></div>
+</dialog>
+<script src="/static/app.js"></script>
+</html>
