@@ -1,0 +1,31 @@
+---
+layout: null
+---
+<!doctype html>
+<html lang="it">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>inktober 26 — ceriola</title>
+<link rel="stylesheet" href="static/style.css">
+<header><h1>inktober 26<img class="firma" src="static/ceriola.png" alt="ceriola"></h1></header>
+<main>
+{% assign drawings = site.static_files | sort: "path" %}
+{% assign formats = ".jpg,.jpeg,.png,.webp" | split: "," %}
+{% for drawing in drawings %}
+  {% assign folder = drawing.path | split: "/" | slice: 1 | first %}
+  {% assign ext = drawing.extname | downcase %}
+  {% if folder == "disegni" and formats contains ext %}
+    {% assign title = drawing.basename | escape %}
+    {% assign url = drawing.path | remove_first: "/" | escape %}
+    <button class="art" data-original="{{ url }}"><img loading="lazy" src="{{ url }}" alt="{{ title }}"><span>{{ title }}</span></button>
+  {% endif %}
+{% endfor %}
+</main>
+<dialog aria-labelledby="title">
+<button id="close" aria-label="Chiudi">×</button>
+<img id="focusImage" alt="">
+<h2 id="title"></h2>
+<div id="actions"><a target="_blank" rel="noopener">Anteprima ↗</a></div>
+</dialog>
+<script src="static/app.js"></script>
+</html>

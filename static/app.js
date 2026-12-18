@@ -2,10 +2,10 @@ const $ = selector => document.querySelector(selector)
 const modal = $('dialog')
 document.querySelectorAll('.art').forEach(button => {
   button.onclick = () => {
-    const key = button.dataset.key
+    const original = button.dataset.original || '/originale/' + button.dataset.key
     $('#focusImage').src = button.firstElementChild.src
     $('#title').textContent = button.firstElementChild.alt
-    $('a').href = '/originale/' + key
+    $('a').href = original
     modal.showModal()
   }
 })
