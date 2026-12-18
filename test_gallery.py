@@ -15,7 +15,7 @@ with TemporaryDirectory() as tmp, patch.object(app, 'ROOT', Path(tmp)):
     key = next(iter(app.catalog()))
     assert key.encode() in client.get('/').data
     assert client.get('/originale/'+key).data == file.read_bytes()
-    assert Image.open(BytesIO(client.get('/miniatura/'+key).data)).width == 1100
+    assert Image.open(BytesIO(client.get('/miniatura/'+key).data)).width == 680
     url = '/richiedi/'+key
     assert client.post(url).status_code == 404
     assert '<form' not in client.get('/').text

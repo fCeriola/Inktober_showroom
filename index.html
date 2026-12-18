@@ -11,13 +11,19 @@ layout: null
 <main>
 {% assign drawings = site.static_files | sort: "path" %}
 {% assign formats = ".jpg,.jpeg,.png,.webp" | split: "," %}
+{% assign paths = drawings | map: "path" %}
 {% for drawing in drawings %}
   {% assign folder = drawing.path | split: "/" | slice: 1 | first %}
   {% assign ext = drawing.extname | downcase %}
   {% if folder == "disegni" and formats contains ext %}
     {% assign title = drawing.basename | escape %}
     {% assign url = drawing.path | remove_first: "/" | escape %}
-    <button class="art" data-original="{{ url }}"><img loading="lazy" src="{{ url }}" alt="{{ title }}"><span>{{ title }}</span></button>
+    {% assign thumb = drawing.path | prepend: "/thumbs" | append: ".webp" %}
+    {% assign preview = url %}
+    {% if paths contains thumb %}
+      {% assign preview = thumb | remove_first: "/" | escape %}
+    {% endif %}
+    <button class="art" data-original="{{ url }}"><img loading="lazy" decoding="async" src="{{ preview }}" alt="{{ title }}"><span>{{ title }}</span></button>
   {% endif %}
 {% endfor %}
 </main>

@@ -5,7 +5,7 @@ from io import BytesIO
 from pathlib import Path
 
 from flask import Flask, abort, render_template, send_file
-from PIL import Image, ImageOps
+from thumbnails import thumbnail
 
 ROOT = Path(__file__).resolve().parent
 app = Flask(__name__)
@@ -29,15 +29,8 @@ def work(key):
 
 
 @lru_cache(maxsize=64)
-def thumbnail(path, version, size):
-    with Image.open(path) as source:
-        source.thumbnail((size, size), Image.Resampling.LANCZOS)
-        rgba = ImageOps.exif_transpose(source).convert("RGBA")
-        canvas = Image.new("RGB", rgba.size, "white")
-        canvas.paste(rgba, mask=rgba.getchannel("A"))
-        data = BytesIO()
-        canvas.save(data, "JPEG", quality=50 if size == 360 else 87)
-        return data.getvalue()
+def cached_thumbnail(path, version):
+    return thumbnail(path)
 
 
 @app.get("/")
@@ -54,7 +47,7 @@ def original(key):
 
 @app.get("/miniatura/<key>")
 def preview(key):
-    return send_file(BytesIO(thumbnail(work(key), key, 1100)), mimetype="image/jpeg", max_age=86400)
+    return send_file(BytesIO(cached_thumbnail(work(key), key)), mimetype="image/webp", max_age=86400)
 
 
 if __name__ == "__main__":
