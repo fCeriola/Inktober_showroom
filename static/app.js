@@ -56,7 +56,11 @@ works.forEach(work => {
 
 // One work per gesture. Keep native scrolling in the archive and dialog.
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)')
+// Phones and tablets keep native momentum, including in landscape.
+const mobileInput = matchMedia('(pointer: coarse), (hover: none)')
 const showroomActive = () => works.length && view.value === 'showroom' && !modal.open
+const magneticScroll = () => !mobileInput.matches && showroomActive()
+mobileInput.addEventListener('change', resetGesture)
 const nearest = () => Math.round(scrollY / stepHeight())
 let origin = null, distance = 0, idleTimer, lockedUntil = 0, touchY = null
 
@@ -77,7 +81,7 @@ function resetGesture() {
 }
 
 function releaseGesture() {
-  if (origin !== null && showroomActive()) alignWork(origin)
+  if (origin !== null && magneticScroll()) alignWork(origin)
   resetGesture()
 }
 
@@ -111,7 +115,7 @@ function pull(delta, threshold) {
 }
 
 window.addEventListener('wheel', event => {
-  if (!showroomActive() || event.ctrlKey || !event.deltaY ||
+  if (!magneticScroll() || event.ctrlKey || !event.deltaY ||
       Math.abs(event.deltaX) > Math.abs(event.deltaY)) return
   event.preventDefault()
   clearTimeout(idleTimer)
@@ -128,11 +132,12 @@ window.addEventListener('wheel', event => {
 }, {passive:false})
 
 window.addEventListener('touchstart', event => {
-  if (!showroomActive() || event.touches.length !== 1) return releaseGesture()
+  if (mobileInput.matches) return
+  if (!magneticScroll() || event.touches.length !== 1) return releaseGesture()
   if (performance.now() >= lockedUntil) touchY = event.touches[0].clientY
 }, {passive:true})
 window.addEventListener('touchmove', event => {
-  if (!showroomActive() || event.touches.length !== 1 || !event.cancelable) return
+  if (!magneticScroll() || event.touches.length !== 1 || !event.cancelable) return
   event.preventDefault()
   if (touchY === null) return
   const y = event.touches[0].clientY
@@ -163,10 +168,10 @@ view.addEventListener('change', resetGesture)
 for (const type of ['pageshow','resize']) {
   window.addEventListener(type, () => {
     resetGesture()
-    if (showroomActive()) alignWork(nearest(), false)
+    if (magneticScroll()) alignWork(nearest(), false)
   })
 }
 window.addEventListener('scrollend', () => {
-  if (showroomActive() && origin === null && Math.abs(scrollY - nearest() * stepHeight()) > 1)
+  if (magneticScroll() && origin === null && Math.abs(scrollY - nearest() * stepHeight()) > 1)
     alignWork(nearest())
 })

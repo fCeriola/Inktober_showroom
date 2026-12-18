@@ -1,5 +1,6 @@
 *{box-sizing:border-box}
-body{background:#eee;color:#000;margin:0 5vw;font:16px Arial,sans-serif}
+:root{--archive-bg:#eee;}
+body{background:var(--archive-bg);color:#000;margin:0 5vw;font:16px Arial,sans-serif}
 dialog div{display:flex;align-items:center;justify-content:space-between;gap:12px}
 :root{--mono:"SFMono-Regular",Menlo,Consolas,"Liberation Mono",monospace}
 body{font-family:var(--mono);text-transform:lowercase}
@@ -21,7 +22,7 @@ img{display:block;width:100%;object-fit:contain}
 .art:hover{opacity:1}
 .art:hover img{transform:scale(1.025)}
 body:has(dialog[open]){overflow:hidden}
-dialog{background:#f3efe5;border:0;padding:24px;width:min(94vw,620px);max-height:95dvh;text-align:center}
+dialog{background:var(--archive-bg);border:0;padding:24px;width:min(94vw,620px);max-height:95dvh;text-align:center}
 dialog::backdrop{background:#161511bb;backdrop-filter:blur(6px)}
 #focusImage{max-height:65dvh}
 #close{position:absolute;top:8px;right:8px;font-size:26px;padding:0;width:40px;height:40px}
@@ -89,3 +90,24 @@ select{position:absolute;left:50%;transform:translateX(-50%);font:13px var(--mon
   --fade:linear-gradient(to top,black, #0003 40%,transparent)
 }
 .showroom select{background:rgb(var(--paper) / 50%)}
+
+footer{
+  text-align:center;
+  font-size:clamp(10px,2.8vw,13px);
+  line-height:1.4;
+  padding:8px 10px calc(8px + env(safe-area-inset-bottom));
+  text-wrap:balance;
+}
+.showroom{--foot:calc(40px + env(safe-area-inset-bottom))}
+.showroom footer{
+  position:fixed;
+  inset:auto 0 0;
+  z-index:2;
+  pointer-events:none;
+  background:rgb(var(--paper) / 88%);
+}
+.showroom .art{padding-bottom:var(--foot)}
+.showroom .art img{max-height:calc(100svh - var(--bar) - var(--foot))}
+@media(max-width:340px){.showroom{--foot:calc(50px + env(safe-area-inset-bottom))}}
+
+#actions a{text-transform:none}

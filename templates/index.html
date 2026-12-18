@@ -17,12 +17,12 @@
 {% else %}
 <section><h2>La galleria è vuota</h2>Inserisci le immagini in <b>disegni</b> e ricarica la pagina.</section>
 {% endfor %}
-</main>
+</main><footer>tocca l'immagine per vederla a dimensione originale</footer>
 <dialog aria-labelledby="title">
 <button id="close" aria-label="Chiudi">×</button>
 <img id="focusImage" alt="">
 <h2 id="title"></h2>
-<div id="actions"><a target="_blank" rel="noopener">Anteprima ↗</a></div>
+<div id="actions"><a target="_blank" rel="noopener">Full size image</a></div>
 </dialog>
 <script src="/static/app.js"></script>
 </html>
