@@ -43,17 +43,19 @@ select{position:absolute;left:50%;transform:translateX(-50%);font:13px var(--mon
 .showroom main{display:block}
 .showroom .art{
   display:grid;place-items:center;align-content:center;grid-template-columns:minmax(0,1fr);max-width:none;height:calc(100svh - var(--bar));
-  position:relative;padding-bottom:3svh;--frame:#000
+  position:relative;padding-bottom:3svh
 }
-.showroom .art[data-border="white"]{--frame:#fff;color:#000}
+.showroom .art[data-border="white"]{color:#000}
 .showroom .art img{
   width:auto;height:auto;max-width: min(100%,78vw);max-height:calc(97svh - var(--bar));
   aspect-ratio:auto;transform:none;grid-area:1/1
 }
 .showroom .art span{
   grid-area:1/1;align-self:end;position:relative;margin:0;
-  color:inherit;background:var(--frame);padding:.38em .9em;
-  font-size:clamp(12px,1.65svh,18px)
+  color:inherit;background:transparent;padding:0;
+  bottom:4.15%;transform:translateY(50%);
+  font-size:min(17px,3.1vw,calc((100svh - var(--bar) - var(--foot)) * .0245));
+  line-height:1.1;white-space:nowrap
 }
 @media(max-width:720px){
   body{--bar:100px}
